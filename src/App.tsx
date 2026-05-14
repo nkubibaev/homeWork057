@@ -12,10 +12,17 @@ const App = () => {
   };
 
   return (
-    <div>
-        <h1>Some Users</h1>
-        <UserForm AddUser={addUser} />
-      <Users users={users} />
+      <div className="container py-5">
+        <h1 className="mb-4 text-center"style={{marginLeft: "-150px"}}>Some Users</h1>
+          <div className="row g-4">
+              <div className="col-md-5">
+                  <UserForm AddUser={addUser} />
+              </div>
+
+              <div className="col-md-7">
+                  <Users users={users} />
+              </div>
+          </div>
     </div>
   )
 };

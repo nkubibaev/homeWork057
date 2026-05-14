@@ -57,31 +57,41 @@ const UserForm = ({ AddUser }: UserFormProps) => {
     };
 
     return (
-        <form onSubmit={submitForm}>
-            <h2>Create user</h2>
-            <div>
-                <label>Name</label>
-                <input type="text" value={name} onChange={changeName} />
+        <form onSubmit={submitForm} className="border rounded p-4 shadow-sm">
+            <h2 className="mb-4">Create user</h2>
+            <div className="mb-3">
+                <label className="form-label">Name</label>
+                <input type="text" value={name} onChange={changeName} className="form-control"/>
             </div>
-            <div>
-                <label>Email</label>
-                <input type="email" value={email} onChange={changeEmail} />
+            <div className="mb-3">
+                <label className="form-label">Email</label>
+                <input type="email" value={email} onChange={changeEmail} className="form-control" />
             </div>
-            <div>
-                <label>Role</label>
-                <select value={role} onChange={changeRole}>
+            <div className="mb-3">
+                <label className="form-label">Role</label>
+                <select value={role} onChange={changeRole} className="form-select">
                     <option value="user">User</option>
                     <option value="editor">Editor</option>
                     <option value="admin">Admin</option>
                 </select>
             </div>
-            <div>
-                <label>
-                    <input type="checkbox" checked={isActive} onChange={changeActive} />
+            <div className="form-check mb-4">
+                <input
+                    type="checkbox"
+                    checked={isActive}
+                    onChange={changeActive}
+                    className="form-check-input"
+                    id="active"
+                />
+
+                <label
+                    htmlFor="active"
+                    className="form-check-label"
+                >
                     Active
                 </label>
             </div>
-            <button type="submit">Add user</button>
+            <button type="submit" className="btn btn-primary w-100">Add user</button>
         </form>
     );
 };
